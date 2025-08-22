@@ -1,96 +1,91 @@
-import { useForm } from 'react-hook-form';
-import ErrorMessage from '../ErrorMessage';
-import { User, UserProfileForm } from '@/types/index';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { updateProfile } from '@/api/ProfileAPI';
-import { toast } from 'react-toastify';
-import { style } from '@/styles/constants';
+import { useForm } from "react-hook-form";
+import ErrorMessage from "../ErrorMessage";
+import { User, UserProfileForm } from "@/types/index";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { updateProfile } from "@/api/ProfileAPI";
+import { toast } from "react-toastify";
+import { style } from "@/styles/constants";
 
 type ProfileFormProps = {
-    data: User;
+  data: User;
 };
 
 export default function ProfileForm({ data }: ProfileFormProps) {
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<UserProfileForm>({ defaultValues: data });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<UserProfileForm>({ defaultValues: data });
 
-    const queryClient = useQueryClient();
-    const { mutate } = useMutation({
-        mutationFn: updateProfile,
-        onError: (error) => toast.error(error.message),
-        onSuccess: (data) => {
-            toast.success(data);
-            queryClient.invalidateQueries({ queryKey: ['user'] });
-        },
-    });
+  const queryClient = useQueryClient();
+  const { mutate } = useMutation({
+    mutationFn: updateProfile,
+    onError: (error) => toast.error(error.message),
+    onSuccess: (data) => {
+      toast.success(data);
+      queryClient.invalidateQueries({ queryKey: ["user"] });
+    },
+  });
 
-    const handleEditProfile = (formData: UserProfileForm) => mutate(formData);
+  const handleEditProfile = (formData: UserProfileForm) => mutate(formData);
 
-    return (
-        <>
-            <div className='mx-auto max-w-3xl g'>
-                <h1 className={style.title}>Mi Perfil</h1>
-                <p className={style.description}>
-                    Here you can update your information
-                </p>
+  return (
+    <>
+      <div className="mx-auto max-w-3xl g">
+        <h1 className={style.title}>My Profile</h1>
+        <p className={style.description}>
+          Here you can update your information
+        </p>
 
-                <form
-                    onSubmit={handleSubmit(handleEditProfile)}
-                    className=' mt-14 space-y-5  bg-white shadow-lg p-10 rounded-l'
-                    noValidate>
-                    <div className='mb-5 space-y-3'>
-                        <label
-                            className='text-sm uppercase font-bold'
-                            htmlFor='name'>
-                            Name
-                        </label>
-                        <input
-                            id='name'
-                            type='text'
-                            placeholder='Your name'
-                            className='w-full p-3  border border-gray-200'
-                            {...register('name', {
-                                required: 'Name is required',
-                            })}
-                        />
-                        {errors.name && (
-                            <ErrorMessage>{errors.name.message}</ErrorMessage>
-                        )}
-                    </div>
+        <form
+          onSubmit={handleSubmit(handleEditProfile)}
+          className=" mt-14 space-y-5  bg-white shadow-lg p-10 rounded-l"
+          noValidate
+        >
+          <div className="mb-5 space-y-3">
+            <label className="text-sm uppercase font-bold" htmlFor="name">
+              Name
+            </label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Your name"
+              className="w-full p-3  border border-gray-200"
+              {...register("name", {
+                required: "Name is required",
+              })}
+            />
+            {errors.name && <ErrorMessage>{errors.name.message}</ErrorMessage>}
+          </div>
 
-                    <div className='mb-5 space-y-3'>
-                        <label
-                            className='text-sm uppercase font-bold'
-                            htmlFor='email'>
-                            Email
-                        </label>
-                        <input
-                            id='email'
-                            type='email'
-                            placeholder='Your email'
-                            className='w-full p-3  border border-gray-200'
-                            {...register('email', {
-                                required: 'Email is required',
-                                pattern: {
-                                    value: /\S+@\S+\.\S+/,
-                                    message: 'Invalid Email',
-                                },
-                            })}
-                        />
-                        {errors.email && (
-                            <ErrorMessage>{errors.email.message}</ErrorMessage>
-                        )}
-                    </div>
-                    <input
-                        type='submit'
-                        value='Save changes'
-                        className='bg-fuchsia-600 w-full p-3 text-white uppercase font-bold hover:bg-fuchsia-700 cursor-pointer transition-colors'
-                    />
-                </form>
-            </div>
-        </>
-    );
+          <div className="mb-5 space-y-3">
+            <label className="text-sm uppercase font-bold" htmlFor="email">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              placeholder="Your email"
+              className="w-full p-3  border border-gray-200"
+              {...register("email", {
+                required: "Email is required",
+                pattern: {
+                  value: /\S+@\S+\.\S+/,
+                  message: "Invalid Email",
+                },
+              })}
+            />
+            {errors.email && (
+              <ErrorMessage>{errors.email.message}</ErrorMessage>
+            )}
+          </div>
+          <input
+            type="submit"
+            value="Save changes"
+            className="bg-fuchsia-600 w-full p-3 text-white uppercase font-bold hover:bg-fuchsia-700 cursor-pointer transition-colors"
+          />
+        </form>
+      </div>
+    </>
+  );
 }
