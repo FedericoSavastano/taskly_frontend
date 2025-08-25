@@ -20,6 +20,6 @@ Feel free to create your own user or if you want to quickly check the app sign i
 ### 🌐 Links:
 [![Live Demo](https://img.shields.io/badge/live%20demo%20-8A2BE2)](https://taskly-taskmanager.vercel.app/) [![Portfolio](https://img.shields.io/badge/see%20portfolio%20-226EB5)](https://federicosavastano.vercel.app/) 
 
-Backend end repository: [![Backend Repository](https://img.shields.io/badge/backend%20repository%20-22B56E)](https://github.com/FedericoSavastano/taskly_backend)
+Backend repository: [![Backend Repository](https://img.shields.io/badge/backend%20repository%20-22B56E)](https://github.com/FedericoSavastano/taskly_backend)
 
  
