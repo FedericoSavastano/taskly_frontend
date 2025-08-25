@@ -1,54 +1,25 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Taskly - Frontend Repository
 
-Currently, two official plugins are available:
+### 💻 Description:
+Taskly is a fullstack project management application inspired by tools like Trello, designed to streamline team collaboration and task organization.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The platform provides user authentication and account creation, ensuring secure access to projects. Once logged in, users can:
+- Create and manage projects
+- Assign roles and tasks to team members
+- Track task progress by updating their status
+- Add notes and comments directly to tasks for better context and communication
 
-## Expanding the ESLint configuration
+From a technical perspective, the frontend was built with React and TypeScript, delivering a responsive and type-safe user experience. The backend was developed using Node.js, Express, and MongoDB (Mongoose) with TypeScript, enabling scalable data management and a robust API layer.
+This project demonstrates not only technical proficiency in the MERN stack with TypeScript but also the ability to design and implement real-world features for collaborative productivity tools.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Feel free to create your own user or if you want to quickly check the app sign in as:
+- user: federicosavastano.dev@gmail.com
+- pass: tasklytester
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+### 🌐 Links:
+[![Live Demo](https://img.shields.io/badge/live%20demo%20-8A2BE2)](https://taskly-taskmanager.vercel.app/) [![Portfolio](https://img.shields.io/badge/see%20portfolio%20-226EB5)](https://federicosavastano.vercel.app/) 
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Backend end repository: [![Backend Repository](https://img.shields.io/badge/backend%20repository%20-22B56E)](https://github.com/FedericoSavastano/taskly_backend)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+ 
